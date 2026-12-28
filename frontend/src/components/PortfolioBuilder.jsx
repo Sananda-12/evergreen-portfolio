@@ -22,7 +22,7 @@ import autoTable from 'jspdf-autotable';
 import AllocationChart from './AllocationChart.jsx';
 import './PortfolioBuilder.css';
 
-const API_URL = 'http://127.0.0.1:8000';
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
 const STOCK_NAMES = {
   AAPL: 'Apple Inc.',
