@@ -1,0 +1,559 @@
+
+/* =========================================
+   GENERAL STYLES
+========================================= */
+
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+
+/* =========================================
+   EVERGREEN — REFINED STATEMENT FOOTER
+========================================= */
+
+.site-footer.statement-footer {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #183A32 !important;
+  color: #F4F1E8 !important;
+  padding: 75px 0 25px !important;
+  margin: 0;
+}
+
+.statement-footer-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 25px;
+  position: relative;
+  z-index: 2;
+}
+
+.statement-footer-main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 270px;
+  padding: 20px 0 35px;
+}
+
+.statement-footer-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+}
+
+.site-footer.statement-footer .statement-eyebrow {
+  display: inline-block;
+  color: #A3B18A !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
+.site-footer.statement-footer .statement-footer-content h2 {
+  color: #F4F1E8 !important;
+  font-size: clamp(42px, 5vw, 66px) !important;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin: 0 0 24px;
+}
+
+.site-footer.statement-footer .statement-footer-content h2 span {
+  color: #A3B18A !important;
+}
+
+.site-footer.statement-footer .statement-footer-content p {
+  color: rgba(244, 241, 232, 0.78) !important;
+  font-size: 15px !important;
+  font-weight: 400;
+  line-height: 1.9;
+  max-width: 650px;
+  margin: 0;
+}
+
+.statement-footer-decoration {
+  display: none !important;
+}
+
+.statement-footer-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(244, 241, 232, 0.2);
+  margin: 35px 0 25px;
+}
+
+.statement-footer-bottom {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.site-footer.statement-footer .statement-footer-bottom .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F4F1E8 !important;
+  text-decoration: none;
+  margin: 0;
+}
+
+.site-footer.statement-footer .statement-footer-bottom .brand-icon {
+  background: rgba(163, 177, 138, 0.16);
+  color: #A3B18A !important;
+}
+
+.site-footer.statement-footer .statement-footer-disclaimer {
+  color: rgba(244, 241, 232, 0.7) !important;
+  font-size: 12px !important;
+  margin: 0;
+  text-align: center;
+}
+
+.site-footer.statement-footer .copyright {
+  color: rgba(244, 241, 232, 0.7) !important;
+  font-size: 12px !important;
+  margin: 0;
+}
+
+/* Footer responsive */
+
+@media (max-width: 768px) {
+  .site-footer.statement-footer {
+    padding: 55px 0 25px !important;
+  }
+
+  .statement-footer-main {
+    min-height: auto;
+    padding: 15px 0 25px;
+  }
+
+  .site-footer.statement-footer .statement-footer-content h2 {
+    font-size: clamp(38px, 9vw, 52px) !important;
+    letter-spacing: -1.5px;
+  }
+
+  .site-footer.statement-footer .statement-footer-content p {
+    font-size: 14px !important;
+  }
+
+  .statement-footer-divider {
+    margin: 30px 0 22px;
+  }
+
+  .statement-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .site-footer.statement-footer .statement-footer-disclaimer {
+    text-align: left;
+  }
+}
+
+/* =========================================
+   EVERGREEN — FREQUENTLY ASKED QUESTIONS
+========================================= */
+
+.faq-section {
+  background: #F4F1E8;
+  padding: 100px 0;
+  position: relative;
+}
+
+.faq-section .section-heading {
+  margin-bottom: 55px;
+}
+
+.faq-section .section-heading h2 {
+  color: #183A32;
+}
+
+.faq-section .section-heading p {
+  color: #718276;
+}
+
+.faq-list {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(24, 58, 50, 0.18);
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(24, 58, 50, 0.18);
+  padding: 0;
+  margin: 0;
+}
+
+/* FAQ question */
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 25px 5px;
+  color: #183A32;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.25s ease;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::marker {
+  content: "";
+}
+
+.faq-question:hover {
+  color: #527563;
+}
+
+/* FAQ expand and collapse icon */
+
+.faq-toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(24, 58, 50, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.faq-toggle::before,
+.faq-toggle::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 1.5px;
+  background: #315C4C;
+  border-radius: 2px;
+}
+
+.faq-toggle::after {
+  transform: rotate(90deg);
+  transition: transform 0.25s ease;
+}
+
+.faq-item[open] .faq-toggle {
+  background: #183A32;
+  border-color: #183A32;
+}
+
+.faq-item[open] .faq-toggle::before,
+.faq-item[open] .faq-toggle::after {
+  background: #F4F1E8;
+}
+
+.faq-item[open] .faq-toggle::after {
+  transform: rotate(0deg);
+}
+
+.faq-item[open] .faq-question {
+  color: #315C4C;
+}
+
+/* FAQ answer box */
+
+.faq-answer {
+  background: #E8EBDD;
+  border: 1px solid #C5D0B9;
+  border-left: 4px solid #315C4C;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 0 5px 22px;
+  box-shadow: 0 4px 14px rgba(24, 58, 50, 0.07);
+}
+
+.faq-answer p {
+  color: #183A32;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 720px;
+}
+
+/* FAQ keyboard accessibility */
+
+.faq-question:focus-visible {
+  outline: 2px solid #A3B18A;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* FAQ slide animation */
+
+@supports (interpolate-size: allow-keywords) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.4s ease,
+      content-visibility 0.4s allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* FAQ responsive */
+
+@media (max-width: 768px) {
+  .faq-section {
+    padding: 70px 0;
+  }
+
+  .faq-section .section-heading {
+    margin-bottom: 35px;
+  }
+
+  .faq-question {
+    font-size: 15px;
+    padding: 21px 3px;
+    gap: 15px;
+  }
+
+  .faq-toggle {
+    width: 27px;
+    height: 27px;
+  }
+
+  .faq-answer {
+    padding: 16px;
+    margin: 0 3px 18px;
+  }
+
+  .faq-answer p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content {
+    transition: none;
+  }
+
+  .faq-question,
+  .faq-toggle,
+  .faq-toggle::after {
+    transition: none;
+  }
+}

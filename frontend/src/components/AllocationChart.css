@@ -1,0 +1,616 @@
+
+/* =========================================
+   ALLOCATION CHART CARD
+========================================= */
+
+.allocation-chart-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.allocation-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.allocation-chart-heading h3 {
+  color: #183A32;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.allocation-chart-heading p {
+  color: #718276;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.section-eyebrow {
+  display: block;
+  color: #82956B;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+/* =========================================
+   INTERACTIVE LAYOUT
+========================================= */
+
+.allocation-interactive-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+  width: 100%;
+}
+
+.allocation-chart-column {
+  min-width: 0;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.allocation-chart {
+  width: 100%;
+  min-width: 0;
+  height: 360px;
+  margin: 0 auto;
+}
+
+/* Selected state */
+
+.allocation-interactive-layout.stock-is-selected {
+  grid-template-columns:
+    minmax(300px, 0.9fr)
+    minmax(0, 1.1fr);
+  gap: 28px;
+}
+
+.allocation-interactive-layout.stock-is-selected
+.allocation-chart-column {
+  max-width: none;
+  min-width: 0;
+  width: 100%;
+}
+
+.stock-details-column {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* =========================================
+   STOCK ALLOCATION SUMMARY
+========================================= */
+
+.chart-allocation-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: 14px auto 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.chart-stock-row {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid rgba(24, 58, 50, 0.1);
+  border-radius: 11px;
+  background: #FFFFFF;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.chart-stock-row:hover {
+  background: #F4F1E8;
+  border-color: #A3B18A;
+  transform: translateY(-2px);
+}
+
+.chart-stock-row.active {
+  background: rgba(163, 177, 138, 0.2);
+  border-color: #82956B;
+}
+
+.chart-stock-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chart-stock-ticker {
+  color: #183A32;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chart-stock-row strong {
+  margin-left: auto;
+  color: #183A32;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================================
+   STOCK DETAILS PANEL
+========================================= */
+
+.stock-details-content {
+  width: 100%;
+  padding: 22px;
+  background: #F4F1E8;
+  border: 1px solid rgba(24, 58, 50, 0.1);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+.stock-details-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+
+.stock-details-title h4 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #183A32;
+  margin: 0 0 4px;
+}
+
+.stock-details-title p {
+  font-size: 13px;
+  color: #718276;
+  margin: 0;
+}
+
+.stock-company-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   ALLOCATION HIGHLIGHT
+========================================= */
+
+.stock-allocation-highlight {
+  padding: 18px;
+  border-radius: 12px;
+  background: #183A32;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stock-allocation-highlight span {
+  color: #C9D5B5;
+  font-size: 12px;
+}
+
+.stock-allocation-highlight strong {
+  color: #FFFFFF;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.stock-allocation-highlight small {
+  color: #C9D5B5;
+  font-size: 11px;
+}
+
+/* =========================================
+   INVESTMENT DETAILS
+========================================= */
+
+.stock-detail-group {
+  margin-top: 20px;
+}
+
+.stock-detail-group-title {
+  display: block;
+  color: #718276;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  margin-bottom: 10px;
+}
+
+.stock-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(24, 58, 50, 0.1);
+}
+
+.stock-detail-row span {
+  color: #718276;
+  font-size: 12px;
+}
+
+.stock-detail-row strong {
+  color: #183A32;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* =========================================
+   REMAINING CASH
+========================================= */
+
+.stock-remaining-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 11px;
+  background: rgba(163, 177, 138, 0.2);
+}
+
+.stock-remaining-card span {
+  color: #718276;
+  font-size: 12px;
+}
+
+.stock-remaining-card strong {
+  color: #183A32;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.stock-remaining-card small {
+  color: #718276;
+  font-size: 11px;
+}
+
+.stock-details-note {
+  color: #718276;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 16px 0 0;
+}
+
+/* =========================================
+   CLOSE DETAILS BUTTON
+========================================= */
+
+.chart-close-button {
+  flex-shrink: 0;
+  border: 1px solid rgba(24, 58, 50, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  color: #183A32;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.chart-close-button:hover {
+  background: #183A32;
+  color: #FFFFFF;
+  border-color: #183A32;
+}
+
+/* =========================================
+   CHART TOOLTIP
+========================================= */
+
+.chart-tooltip {
+  background: #183A32;
+  color: #FFFFFF;
+  padding: 12px 16px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 8px 24px rgba(24, 58, 50, 0.18);
+}
+
+.chart-tooltip strong {
+  font-size: 13px;
+}
+
+.chart-tooltip span {
+  color: #C9D5B5;
+  font-size: 12px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .allocation-interactive-layout.stock-is-selected {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .allocation-interactive-layout.stock-is-selected
+  .allocation-chart-column {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .stock-details-column {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .allocation-chart-heading {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .allocation-chart-heading h3 {
+    font-size: 21px;
+  }
+
+  .allocation-chart {
+    height: 320px;
+  }
+
+  .chart-allocation-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .chart-stock-row {
+    padding: 13px 14px;
+  }
+
+  .stock-details-content {
+    padding: 18px;
+  }
+
+  .stock-details-title h4 {
+    font-size: 23px;
+  }
+
+  .stock-detail-row {
+    align-items: flex-start;
+  }
+
+  .chart-close-button {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-stock-row,
+  .chart-close-button {
+    transition: none;
+  }
+}
+
+/* Larger rotating donut */
+
+.allocation-chart {
+  width: 100%;
+  height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.allocation-chart-rotation {
+  width: 100%;
+  max-width: 540px;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  transform-origin: center center;
+}
+
+.allocation-chart-rotation .recharts-responsive-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (max-width: 600px) {
+  .allocation-chart {
+    height: 390px;
+  }
+
+  .allocation-chart-rotation {
+    max-width: 390px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .allocation-chart-rotation {
+    animation: none;
+  }
+}
+
+/* Donut rotation and hover behaviour */
+
+.allocation-chart {
+  width: 100%;
+  height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.allocation-chart-rotation {
+  width: 100%;
+  max-width: 540px;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  transform-origin: center center;
+  animation: donut-spin 50s linear infinite;
+  will-change: transform;
+}
+
+.allocation-chart-rotation:hover {
+  animation-play-state: paused;
+}
+
+.allocation-chart-rotation .recharts-responsive-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@keyframes donut-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .allocation-chart {
+    height: 390px;
+  }
+
+  .allocation-chart-rotation {
+    max-width: 390px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .allocation-chart-rotation {
+    animation: none;
+  }
+}
+
+/* Donut hover information */
+
+.allocation-chart {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.allocation-chart-rotation {
+  width: 100%;
+  max-width: 540px;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  transform-origin: center center;
+  animation: donut-spin 50s linear infinite;
+  will-change: transform;
+}
+
+.allocation-chart-rotation:hover {
+  animation-play-state: paused;
+}
+
+.allocation-hover-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  width: 175px;
+  padding: 14px 10px;
+  border-radius: 12px;
+  background: #f4f1e8;
+  border: 1px solid rgba(24, 58, 50, 0.12);
+  box-shadow: 0 8px 25px rgba(24, 58, 50, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.allocation-hover-label span {
+  color: #183a32;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.allocation-hover-label strong {
+  color: #718276;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.allocation-chart-rotation .recharts-responsive-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@keyframes donut-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .allocation-chart {
+    height: 390px;
+  }
+
+  .allocation-chart-rotation {
+    max-width: 390px;
+  }
+
+  .allocation-hover-label {
+    width: 145px;
+    padding: 10px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .allocation-chart-rotation {
+    animation: none;
+  }
+}
