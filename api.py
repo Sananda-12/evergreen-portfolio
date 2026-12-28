@@ -1,4 +1,5 @@
-﻿import math
+﻿
+import math
 from typing import List
 
 import pandas as pd
@@ -27,7 +28,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://evergreen-portfolio-three.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
